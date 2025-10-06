@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Me perdonas?</title>
+    <style>
+    html { box-sizing: border-box; font-size: 16px; }
+    *, *:before, *:after { box-sizing: inherit; }
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #ffffff;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .container {
+        text-align: center;
+        width: 100%;
+        max-width: 500px;
+        padding: 2vw;
+        margin: auto;
+    }
+    #gifContainerImg,
+    #gifContainer img,
+    #happyGifContainer img,
+    #happyGifContainer2 img,
+    #happyGifContainer3 img,
+    #happyGifContainer4 img,
+    #sadGifContainer img,
+    #sadGifContainer1 img,
+    #sadGifContainer2 img,
+    #videoContainer video {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        border-radius: 12px;
+    }
+    button {
+        padding: 0.7em 1.5em;
+        font-size: 1em;
+        margin: 0.5em;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 2px solid #FFC0CB;
+        transition: all 0.2s;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    #siBtn { background-color: #009705; color: white; }
+    #noBtn { background-color: #FF5733; color: white; }
+    #messageContainer {
+        font-size: 2em;
+        color: #FF0000;
+        text-shadow: 2px 2px 4px #000;
+        animation: pulse 0.5s infinite alternate;
+        margin-top: 1em;
+        word-break: break-word;
+    }
+    h1#question { font-size: 2em; margin: 1em 0 0.5em 0; word-break: break-word; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+    @media (max-width: 600px) {
+        .container { max-width: 98vw; padding: 2vw; }
+        h1#question { font-size: 1.3em; }
+        #messageContainer { font-size: 1.2em; }
+        button { font-size: 1em; padding: 0.7em 1.2em; }
+    }
+    @media (max-width: 400px) {
+        .container { padding: 1vw; }
+        h1#question { font-size: 1em; }
+        #messageContainer { font-size: 1em; }
+        button { font-size: 0.9em; padding: 0.5em 1em; }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="gifContainer">
+            <img id="gifContainerImg" src="https://i.pinimg.com/originals/e8/93/11/e8931117b8f5ed35702a32d18eca4fb1.gif" alt="Ositos Iniciales">
+        </div>
+
+        <div id="happyGifContainer" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha5final.gif?raw=true" alt="Ositos Felices">
+        </div>
+        <div id="happyGifContainer2" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha6final.gif?raw=true" alt="Ositos Felices 2">
+        </div>
+        <div id="happyGifContainer3" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha7final.gif?raw=true" alt="Ositos Felices 3">
+        </div>
+        <div id="happyGifContainer4" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha9final.gif?raw=true" alt="Ositos Felices 4">
+        </div>
+
+        <div id="sadGifContainer" style="display: none;">
+            <img src="https://i.pinimg.com/736x/a8/f6/27/a8f6275b8e2fa68c929aafd02c102d12.jpg" alt="Osito Triste">
+        </div>
+        <div id="sadGifContainer1" style="display: none;">
+            <img src="https://i.pinimg.com/736x/f0/8b/3b/f08b3b065efd0a6cc0f660099f864e17.jpg" alt="Osito Triste 2">
+        </div>
+        <div id="sadGifContainer2" style="display: none;">
+            <img src="https://i.pinimg.com/1200x/28/77/c0/2877c037ed4d678dc0b1fe703fb38062.jpg" alt="Osito Triste 3">
+        </div>
+
+        <h1 id="question">¿Me perdonas?</h1>
+        <div id="messageContainer" style="display:none;"></div>
+
+        <button id="siBtn">Sí</button>
+        <button id="noBtn">No</button>
+
+        <div id="videoContainer" style="display: none;">
+            <video id="forgiveVideo" src="https://v1.pinimg.com/videos/mc/720p/69/98/99/69989960ba58cfbbc715154047e35ad9.mp4" autoplay loop muted playsinline></video>
+        </div>
+    </div>
+
+    <script>
+    let noButtonState = 0;
+
+    document.getElementById('siBtn').addEventListener('click', function() {
+        ['sadGifContainer','sadGifContainer1','sadGifContainer2','gifContainer',
+         'happyGifContainer','happyGifContainer2','happyGifContainer3','happyGifContainer4']
+        .forEach(id => { let el = document.getElementById(id); if(el) el.style.display='none'; });
+
+        document.getElementById('videoContainer').style.display = 'block';
+        document.getElementById('question').style.display = 'none';
+        document.getElementById('siBtn').style.display = 'none';
+        document.getElementById('noBtn').style.display = 'none';
+        let msg = document.getElementById('messageContainer');
+        msg.style.display = 'block';
+        msg.innerHTML = '¡Gracias por perdonarme! Prometo mejorar 💖';
+    });
+
+    document.getElementById('noBtn').addEventListener('click', function() {
+        switch (noButtonState) {
+            case 0:
+                document.getElementById('gifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer').style.display = 'block';
+                this.innerHTML = '¿Seguro que no me perdonas?';
+                noButtonState++; break;
+            case 1:
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer2').style.display = 'block';
+                this.innerHTML = '¿De verdad no puedes perdonarme?';
+                noButtonState++; break;
+            case 2:
+                document.getElementById('sadGifContainer2').style.display = 'none';
+                document.getElementById('sadGifContainer1').style.display = 'block';
+                this.innerHTML = '¿Tan grave fue?';
+                noButtonState++; break;
+            case 3:
+                this.innerHTML = '¿No hay esperanza para mí?'; noButtonState++; break;
+            case 4:
+                this.innerHTML = 'Por favor, piénsalo otra vez'; noButtonState++; break;
+            case 5:
+                this.innerHTML = 'Me haría muy feliz tu perdón'; noButtonState++; break;
+            case 6:
+                this.innerHTML = 'Si no me perdonas estaré muy triste'; noButtonState++; break;
+            case 7:
+                this.innerHTML = 'Mi corazón está dolido'; noButtonState++; break;
+            case 8:
+                this.innerHTML = 'Por favor, dame otra oportunidad'; noButtonState++; break;
+            case 9:
+                this.innerHTML = 'No quiero perderte'; noButtonState++; break;
+            case 10:
+                this.innerHTML = 'Vale, dejaré de insistir...'; noButtonState++; break;
+            case 11:
+                this.innerHTML = 'Es broma, ¡por favor perdóname!'; noButtonState++; break;
+            case 12:
+                this.innerHTML = 'Me siento muy mal por lo que hice'; noButtonState++; break;
+            case 13:
+                this.innerHTML = '¿No hay forma de arreglarlo?'; noButtonState++; break;
+            case 14:
+                this.innerHTML = 'Por favor'; noButtonState++; break;
+            case 15:
+                this.innerHTML = '¡Anda, perdónameeeeeeeee!'; noButtonState++; break;
+            case 16:
+                this.innerHTML = 'Por favooooooor, perdóname';
+                noButtonState = 0;
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer1').style.display = 'none';
+                document.getElementById('sadGifContainer2').style.display = 'none';
+                document.getElementById('gifContainer').style.display = 'block';
+                break;
+            default:
+                this.innerHTML = '...'; break;
+        }
+    });
+    </script>
+</body>
+</html>
